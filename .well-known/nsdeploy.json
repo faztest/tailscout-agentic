@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "tailscout",
+        "tailscout_assistant"
+      ],
+      "front_man": "tailscout_assistant",
+      "network": "tailscout",
+      "url": "tailscout"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

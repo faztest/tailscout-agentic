@@ -1,0 +1,84 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_token_memo",
+      "get_token_pools",
+      "get_token_holders",
+      "check_mint_authority",
+      "get_new_pools",
+      "get_pool_screen",
+      "get_price_history",
+      "get_market_context",
+      "get_wallet_holdings"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "tailscout_assistant",
+    "network": "tailscout",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "TailScout",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "tailscout",
+          "tailscout_assistant"
+        ],
+        "front_man": "tailscout_assistant",
+        "network": "tailscout",
+        "url": "tailscout"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Solana token due-diligence agent: check any token's price, liquidity, holder concentration and mint authority, screen new pools, and explain sharp moves — grounded in live CoinGecko data and onchain Solana checks.",
+      "front_man": "tailscout_assistant",
+      "hocon": "./tailscout.network.json",
+      "name": "tailscout",
+      "sample_queries": [
+        "Is BONK safe to hold? Give me the full due-diligence memo.",
+        "What new Solana pools passed the screen in the last 48 hours?",
+        "Why did BONK move sharply in the last 24 hours?",
+        "Check the mint authority of DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263.",
+        "How risky is SOL right now?"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "v1 calls no partner sites. The network can still be called by other sites via the bridge (read actions only)."
+  },
+  "theme": {
+    "primary": "#dafa9c"
+  }
+}

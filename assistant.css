@@ -1,0 +1,192 @@
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 48px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat sits on the page's dark ground (not a white panel: a white panel
+   reads as a band across the dark section). So the tokens are dark: the lime
+   accent carries the primary actions, and white text never sits on it — the
+   user message and Send take dark text on lime (--ns-user-fg, and the button
+   override below), and the settings buttons take the page's dark secondary. */
+#agent-app {
+  --ns-font: "Instrument Sans", system-ui, sans-serif;
+  --ns-bg: #1a1a1a;
+  --ns-fg: #ffffff;
+  --ns-primary: #dafa9c;
+  --ns-accent: #dafa9c;
+  --ns-border: rgb(255 255 255 / .16);
+  --ns-panelbg: #1a1a1a;
+  --ns-msgbg: #222222;
+  --ns-user-bg: #dafa9c;
+  --ns-user-fg: #0f0f0f;
+  --ns-muted: #b0b0b0;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* The chat slot is 680px tall from the first paint, so the skeleton fills it
+   while the runtime mounts; a failed load leaves the skeleton's real text and
+   the status line, not an empty box. */
+#agent-app [data-ns-slot="chat"] { height: 680px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Pre-mount skeleton: the assistant takes a few seconds to mount (the runtime
+   imports its engine and fetches the manifest and network first), and the
+   section would otherwise measure nearly empty. The greeting bubble and the
+   settings note are real text — the bubble is the assistant's own first
+   message — and the runtime replaces both slots on mount. The input row is
+   text, not a control: it cannot be typed in before the assistant loads. */
+#agent-app .chat-skeleton { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+#agent-app .chat-skeleton__bubble { margin: 0; padding: 12px 16px; background: var(--ns-msgbg); border-radius: 12px; color: var(--ns-fg); font-size: 16px; line-height: 1.55; max-width: 560px; }
+#agent-app .chat-skeleton__input { margin: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ns-border); border-radius: 99px; background: #0f0f0f; color: #8f8f8f; font-size: 16px; }
+#agent-app .chat-skeleton__send { color: var(--ns-muted); }
+#agent-app .settings-skeleton { margin: 0; max-width: 560px; color: var(--ns-muted); font-size: 14px; line-height: 1.5; }
+#agent-app .settings-skeleton strong { color: var(--ns-fg); font-weight: 600; }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; border-bottom: none; }
+/* The runtime's own buttons come in three looks (teal soft, outline, small) at four
+   heights. The page has two button styles (lime pill, dark pill, both 44px), so the
+   runtime's buttons take those: Send is the primary (lime, dark text), the rest are
+   the page's dark secondary. The provider links stop looking like buttons at all
+   and read as plain links. The Developer toggle keeps its on state in the page's
+   primary look (lime pill). */
+#agent-app .ns-inputbar button { background: #dafa9c; color: #0f0f0f; border: 0; border-radius: 99px; height: 44px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 500; }
+#agent-app .ns-settings-body button { background: #404040; color: #ffffff; border: 0; border-radius: 99px; height: 44px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 500; }
+#agent-app #ns-newchat { background: #404040 !important; color: #ffffff !important; border: 0 !important; border-radius: 99px; height: 44px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 500; }
+#agent-app .ns-devtoggle { background: #404040; color: #ffffff; border: 0; border-radius: 99px; height: 44px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 500; }
+#agent-app .ns-devtoggle.on { background: #dafa9c; color: #0f0f0f; border: 0; }
+#agent-app .ns-key-providers a { background: transparent; border: none; padding: 0; color: #dafa9c; text-decoration: underline; }
+#agent-app .ns-inputbar input { min-height: 44px; background: #0f0f0f; color: #ffffff; border-color: rgb(255 255 255 / .16); }
+#agent-app .ns-inputbar input::placeholder { color: #8f8f8f; }
+/* The bot message's text starts 25px off the page's left line (12px msgs padding
+   + 12px bubble padding + the chat border). Both paddings go on the left only,
+   so the text starts on the line; the bubble keeps its top, bottom and right
+   padding, so the text is flush to the bubble's left edge. */
+#agent-app .ns-msgs { padding-left: 0; }
+#agent-app .ns-msg { padding-left: 0; }
+/* Dark surfaces the runtime hardcodes white: agent rows, toolboxes, the consent
+   card and the modal. The consent ghost button and the amber warning keep their
+   amber, lightened so it reads on dark. */
+#agent-app .ns-anode, #agent-app .ns-tbox { background: #1a1a1a; color: #ffffff; }
+#agent-app .ns-consent { background: #1a1a1a; border-color: rgb(255 255 255 / .16); color: #ffffff; }
+#agent-app .ns-consent-actions button { background: #404040; color: #ffffff; border: 0; border-radius: 99px; height: 44px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 500; }
+#agent-app .ns-consent-actions button.ghost { background: transparent; color: #fbbf24; border: 1px solid #f59e0b; }
+#agent-app .ns-modal-card { background: #1a1a1a; color: #ffffff; }
+#agent-app .ns-modal-card pre { background: #0f0f0f; color: #ffffff; }
+#agent-app .ns-hint.warn, #agent-app #ns-profile-hint { color: #fbbf24; }
+#agent-app .ns-llmbadge.mock { background: #3a2f0a; color: #fbbf24; border-color: #f59e0b; }
+#agent-app .ns-settings-body input, #agent-app .ns-settings-body select { background: #0f0f0f; color: #ffffff; border-color: rgb(255 255 255 / .16); }
+#agent-app .ns-settings-body input::placeholder { color: #8f8f8f; }
+#agent-app .ns-w-choice { background: transparent; color: #ffffff; border: 1px solid rgb(255 255 255 / .16); }
+/* The chat input's visible label (added by site.js after boot): it sits above the
+   input bar inside the chat, in the runtime's muted text on dark. Its text starts
+   on the page's left line, so it takes no side padding. */
+#agent-app .ns-input-label { display: block; padding: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--ns-muted); }
+/* The runtime draws full-width lines under the header, above settings and above the
+   advanced settings. Sections are told apart by air and ground, not lines. */
+#agent-app .ns-settings { border-top: none; }
+#agent-app .ns-settings-advanced { border-top: none; }
+/* The settings summaries put their text 22px off the page's left line (10px
+   padding plus the disclosure triangle). The triangle goes; the text starts on
+   the line, and a chevron at the right end says the row opens. Every disclosure
+   row is a tap target: 44px tall. */
+#agent-app summary { min-height: 44px; box-sizing: border-box; }
+#agent-app .ns-settings summary { min-height: 44px; padding: 12px 0; list-style: none; box-sizing: border-box; }
+#agent-app .ns-settings summary::marker { content: none; }
+#agent-app .ns-settings summary::-webkit-details-marker { display: none; }
+#agent-app .ns-settings summary::after { content: "\25b8"; float: right; color: var(--ns-muted); transition: transform .2s; }
+#agent-app .ns-settings[open] > summary::after, #agent-app .ns-settings-advanced[open] > summary::after { transform: rotate(90deg); }
+/* The key-help link takes the runtime's primary colour, which the manifest sets
+   to teal (#0f766e, 3.5:1 on dark). Lime reads on dark; set it outright. */
+#agent-app .ns-key-help > a { color: #dafa9c; }
+/* The key-help and provider links are 19px and 36px tall on a phone — below
+   the 44px a thumb needs. They keep their link look, just with a 44px row. */
+#agent-app .ns-key-help > a, #agent-app .ns-key-providers a { display: inline-flex; align-items: center; min-height: 44px; }
+/* The settings body's 10px padding puts its labels 10px off the page's left line,
+   and the key-help adds 10px more. The settings sit on the flat white panel, so
+   the padding goes and every label starts on the line. */
+#agent-app .ns-settings-body { padding-left: 0; padding-right: 0; }
+/* The key-help band holds only text on a ground of its own. Take the ground away. */
+#agent-app .ns-key-help { background: transparent; border: none; padding: 0; }
+/* The runtime's agents heading is 12px uppercase; the page's h3 is 18px. Match it. */
+#agent-app .ns-agents h3 { font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--ns-fg); }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. (Dark mount: the card is #1a1a1a, set
+   with the other dark surfaces above.) */
+#agent-app .ns-consent { background: #1a1a1a; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+
+@media (max-width: 640px) {
+  /* The settings select and inputs are 28px tall; a thumb needs 44px. */
+  #agent-app .ns-settings-body input, #agent-app .ns-settings-body select { min-height: 44px; }
+  #agent-app .ns-settings-body { gap: 12px; }
+  /* On a phone the chat is shorter and the agents rail hides (the three agents
+     are introduced in #agents). The settings slot sizes to its content: capping
+     it at 480px with an inner scroll left its last rows (Advanced settings, the
+     profile hint) sitting under the footer, which paints over them. The section
+     is min-height, so it grows with the settings instead. */
+  #agent-app [data-ns-slot="chat"] { height: 480px; }
+  #agent-app [data-ns-slot="agents"] { display: none; }
+}
