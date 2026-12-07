@@ -83,6 +83,23 @@ node --test "tests/*.test.mjs"
 Serve locally with any static server, e.g.
 `node <skill>/scripts/serve_site.mjs. --port 8080`.
 
+## Deploying
+
+Four binary files are **not** in this repo (the upload path used cannot
+push binaries) — upload them through the GitHub web UI to these paths,
+or the site falls back to system fonts and has no share image:
+
+- `assets/fonts/InstrumentSans.ttf`
+- `assets/fonts/DMMono-Regular.ttf`
+- `assets/fonts/DMMono-Medium.ttf`
+- `share.jpg`
+
+To publish with GitHub Pages (free, no card): repo **Settings → Pages →
+Build and deployment → Deploy from a branch → Branch `main` → Save**.
+The site then runs at `https://faztest.github.io/tailscout-agentic/`.
+GitHub Pages sends `Access-Control-Allow-Origin: *`, so the manifest and
+network files stay fetchable by other agentic sites.
+
 ## Attribution
 
 Data by CoinGecko API. Solana data via public Solana RPC. Built on the
